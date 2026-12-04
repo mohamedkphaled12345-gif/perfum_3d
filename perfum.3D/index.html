@@ -1,0 +1,1000 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfum Abo Khaled | عطور فاخرة 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at 85% 10%, #2c2112, #0b0b0d 65%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 7%;
+            background: rgba(11, 11, 13, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 900;
+            color: #f5d67b;
+        }
+
+        .sub-logo {
+            font-size: 11px;
+            color: #c5a852;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+            .nav-links a {
+                color: #e8e8e8;
+                text-decoration: none;
+                font-weight: 700;
+                font-size: 15px;
+            }
+
+                .nav-links a:hover {
+                    color: #f5d67b;
+                }
+
+        .cart-btn {
+            background: linear-gradient(135deg, #c69214, #f5d67b);
+            color: #09090b;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 42px 7% 36px;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1.1;
+            max-width: 580px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 214, 123, 0.14);
+            color: #f5d67b;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid rgba(245, 214, 123, 0.35);
+        }
+
+        h1 {
+            font-size: 38px;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+            h1 span {
+                color: #f5d67b;
+            }
+
+        .hero-desc {
+            color: #c7c7cf;
+            font-size: 16px;
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .notes-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(245, 214, 123, 0.22);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            color: #e4e4ea;
+            line-height: 1.85;
+        }
+
+        .notes-label {
+            color: #f5d67b;
+            font-weight: 800;
+        }
+
+        .controls-hint {
+            font-size: 13px;
+            color: #d4af37;
+            margin-bottom: 18px;
+        }
+
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 900;
+            color: #f5d67b;
+        }
+
+        .volume {
+            color: #a3a3ae;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c69214, #f5d67b);
+            color: #09090b;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 800;
+            border-radius: 28px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 28px;
+            cursor: pointer;
+        }
+
+            .btn-secondary:hover {
+                border-color: #f5d67b;
+                color: #f5d67b;
+            }
+
+        .canvas-box {
+            flex: 0.95;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .canvas-frame {
+            background: radial-gradient(circle at 50% 35%, rgba(245, 214, 123, 0.14), rgba(18, 18, 22, 0.85) 75%);
+            border: 1px solid rgba(245, 214, 123, 0.3);
+            border-radius: 28px;
+            padding: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        canvas#perfumeCanvas {
+            display: block;
+            border-radius: 20px;
+            cursor: grab;
+            max-width: 100%;
+        }
+
+            canvas#perfumeCanvas:active {
+                cursor: grabbing;
+            }
+
+        .active-perfume-tag {
+            font-size: 14px;
+            color: #f5d67b;
+            font-weight: 800;
+        }
+
+        .section {
+            padding: 54px 7%;
+            border-top: 1px solid rgba(245, 214, 123, 0.15);
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 30px;
+            font-weight: 900;
+            color: #f5d67b;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: #b8b8c2;
+            font-size: 15px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: #dcdce3;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .filter-btn.active,
+            .filter-btn:hover {
+                background: #f5d67b;
+                color: #09090b;
+                border-color: #f5d67b;
+            }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .perfume-card {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(245, 214, 123, 0.2);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+            .perfume-card.selected {
+                border-color: #f5d67b;
+                background: rgba(245, 214, 123, 0.09);
+            }
+
+        .card-img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(245, 214, 123, 0.25);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .category-pill {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f5d67b;
+            background: rgba(245, 214, 123, 0.12);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .card-price {
+            font-size: 21px;
+            font-weight: 900;
+            color: #f5d67b;
+            margin-bottom: 8px;
+        }
+
+        .card-notes {
+            font-size: 13px;
+            color: #bcbcc7;
+            line-height: 1.65;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 18px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-preview {
+            background: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .btn-add {
+            background: #f5d67b;
+            color: #09090b;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(245, 214, 123, 0.18);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+            .feature-box h3 {
+                color: #f5d67b;
+                font-size: 17px;
+                margin-bottom: 6px;
+            }
+
+            .feature-box p {
+                color: #b8b8c2;
+                font-size: 14px;
+                line-height: 1.65;
+            }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 120;
+            justify-content: flex-end;
+        }
+
+            .cart-modal.open {
+                display: flex;
+            }
+
+        .cart-drawer {
+            width: 100%;
+            max-width: 400px;
+            background: #141418;
+            border-right: 1px solid rgba(245, 214, 123, 0.35);
+            height: 100%;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 14px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .cart-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 16px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 900;
+            color: #f5d67b;
+            margin-bottom: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 26px 7%;
+            color: #8c8c96;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 920px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .price-box, .actions, .section-top {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div>
+            <div class="logo">Perfum Abo Khaled</div>
+            <div class="sub-logo">LUXURY FRAGRANCES</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#menu">منيو العطور والأسعار</a></li>
+            <li><a href="#about">عن البراند</a></li>
+        </ul>
+        <button class="cart-btn" id="open-cart">السلة (<span id="cart-count">0</span>)</button>
+    </nav>
+
+    <main class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge">براند Perfum Abo Khaled للعطور</span>
+            <h1 id="hero-title">Calvin Klein <span>CK One Shock</span></h1>
+            <p class="hero-desc" id="hero-desc">عطر دافئ وسبايسي عصري يجمع اللافندر والتبغ والعنبر، مناسب للخروجات المسائية والشتاء.</p>
+
+            <div class="notes-box">
+                <div><span class="notes-label">الافتتاحية:</span> <span id="note-top">لافندر وتين</span></div>
+                <div><span class="notes-label">القلب:</span> <span id="note-heart">هيل وأسمانثوس</span></div>
+                <div><span class="notes-label">القاعدة:</span> <span id="note-base">تبغ وعنبر ومسك</span></div>
+            </div>
+
+            <div class="controls-hint">اسحب بالماوس أو التاتش باد لتدوير الزجاجة، أو اضغط «رش رذاذ العطر»</div>
+
+            <div class="price-box">
+                <span class="price" id="hero-price">515 ج.م</span>
+                <span class="volume" id="hero-volume">100 مل - Eau de Toilette</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" id="hero-add-cart">أضف إلى السلة</button>
+                <button class="btn-secondary" id="cycle-perfume">تبديل العطر واللون</button>
+                <button class="btn-secondary" id="spray-btn">رش رذاذ العطر</button>
+            </div>
+        </div>
+
+        <div class="canvas-box">
+            <div class="canvas-frame">
+                <canvas id="perfumeCanvas" width="400" height="400"></canvas>
+            </div>
+            <div class="active-perfume-tag" id="active-tag">العطر المعروض: Calvin Klein CK One Shock</div>
+        </div>
+    </main>
+
+    <section class="section" id="menu">
+        <div class="section-top">
+            <div class="section-header">
+                <h2>منيو العطور والأسعار</h2>
+                <p>أشهر 5 برفانات بأسعار السوق الحالية تحت 1,000 جنيه في مصر</p>
+            </div>
+            <div class="filter-bar" id="filter-bar">
+                <button class="filter-btn active" data-filter="الكل">الكل</button>
+                <button class="filter-btn" data-filter="شرقي">شرقي</button>
+                <button class="filter-btn" data-filter="منعش">منعش</button>
+                <button class="filter-btn" data-filter="زهري">زهري</button>
+            </div>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2>عن براند Perfum Abo Khaled</h2>
+            <p>اختيارات متنوعة ومشهورة بأسعار مناسبة مع معاينة تفاعلية ثلاثية الأبعاد.</p>
+        </div>
+        <div class="about-grid">
+            <div class="feature-box">
+                <h3>أسعار اقتصادية</h3>
+                <p>اختيارات مختارة بعناية لتكون في حدود أقل من 1,000 جنيه مصري.</p>
+            </div>
+            <div class="feature-box">
+                <h3>أسماء معروفة</h3>
+                <p>برفانات شائعة للصباح والليل والهدايا بمختلف الطبقات العطرية.</p>
+            </div>
+            <div class="feature-box">
+                <h3>معاينة 3D فورية</h3>
+                <p>شاهد لون العطر وتأثير الرذاذ مباشرة قبل إضافة العطر إلى السلة.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Perfum Abo Khaled © 2026 — جميع الحقوق محفوظة
+    </footer>
+
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-drawer">
+            <div>
+                <div class="cart-header">
+                    <h3>سلة مشتريات Perfum Abo Khaled</h3>
+                    <button class="close-btn" id="close-cart">إغلاق</button>
+                </div>
+                <div class="cart-items" id="cart-items"></div>
+            </div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total">0 ج.م</span>
+                </div>
+                <button class="btn-primary" style="width:100%;" id="checkout-btn">تأكيد الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const perfumes = [
+        {
+        id: 1,
+        name: 'Calvin Klein CK One Shock',
+        category: 'شرقي',
+        price: 515,
+        volume: '100 مل - Eau de Toilette',
+        imgBase: 'ck_shock',
+        desc: 'عطر دافئ وسبايسي عصري يجمع اللافندر والتبغ والعنبر، مناسب للخروجات المسائية والشتاء.',
+        top: 'لافندر وتين وكليمنتين',
+        heart: 'هيل وأسمانثوس وريحان',
+        base: 'تبغ وعنبر ومسك وباتشولي',
+        color: { main: '#b8860b', dark: '#5e4305' }
+        },
+        {
+        id: 2,
+        name: 'Davidoff Cool Water',
+        category: 'منعش',
+        price: 950,
+        volume: 'عرض/حجم مختار - Eau de Toilette',
+        imgBase: 'Davidoff Cool Water',
+        desc: 'انتعاش بحري وعشبي كلاسيكي مشهور جداً للاستخدام الصباحي واليومي.',
+        top: 'مياه البحر ونعناع ولافندر',
+        heart: 'إكليل الجبل وخشب الصندل والياسمين',
+        base: 'مسك وطحالب البلوط وأرز',
+        color: { main: '#1e7898', dark: '#0c3b4c' }
+        },
+        {
+        id: 3,
+        name: 'Lattafa Sheikh Al Shuyukh',
+        category: 'شرقي',
+        price: 865,
+        volume: '50-100 مل (حسب العرض) - Eau de Parfum',
+        imgBase: 'Shuyukh Lattafa Sheikh Al',
+        desc: 'طابع شرقي خشبي دافئ بأسلوب عربي أصيل مع ثبات جيد.',
+        top: 'زعفران وقرفة وتفاح',
+        heart: 'عود وورد وكراميل',
+        base: 'عنبر وفانيليا ومسك',
+        color: { main: '#9b2c2c', dark: '#4d1313' }
+        },
+        {
+        id: 4,
+        name: 'Ajmal Raindrops',
+        category: 'زهري',
+        price: 790,
+        volume: '50 مل - Eau de Parfum',
+        imgBase: 'Ajmal Raindrops',
+        desc: 'عطر نسائي زهري فاكهي ناعم وراقي للاستخدام اليومي والهدايا.',
+        top: 'حمضيات وزهور خفيفة',
+        heart: 'ورد وياسمين ونوتات فاكهية',
+        base: 'عنبر ومسك وخشب ناعم',
+        color: { main: '#c25982', dark: '#63263e' }
+        },
+        {
+        id: 5,
+        name: 'Police Gentleman',
+        category: 'منعش',
+        price: 860,
+        volume: '100 مل - Eau de Toilette',
+        imgBase: 'Police Gentleman',
+        desc: 'عطر شبابي عصري يجمع الانتعاش مع لمسة توابل وأخشاب خفيفة للمشاوير اليومية.',
+        top: 'برغموت وتوابل منعشة',
+        heart: 'أعشاب عطرية ونوتات زهرية',
+        base: 'أخشاب ومسك',
+        color: { main: '#3b6e8c', dark: '#1b3647' }
+        }
+        ];
+
+        const extensions = ['jpeg', 'jpg', 'png', 'webp'];
+
+        window.handleImgError = function(imgEl, baseName) {
+        let idx = Number(imgEl.dataset.extIndex || 0);
+        idx += 1;
+        if (idx < extensions.length) {
+        imgEl.dataset.extIndex = idx;
+        imgEl.src = baseName + '.' + extensions[idx];
+        } else {
+        imgEl.style.display = 'none';
+        }
+        };
+
+        let currentIndex = 0;
+        let activeFilter = 'الكل';
+        let cart = [];
+        const mistParticles = [];
+
+        function spawnMist() {
+        const c = perfumes[currentIndex].color.main;
+        for (let i = 0; i < 30; i++) {
+        mistParticles.push({
+        x: 200 + (Math.random() - 0.5) * 24,
+        y: 112 + (Math.random() - 0.5) * 16,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: -1.2 - Math.random() * 2.2,
+        r: 4 + Math.random() * 8,
+        life: 1,
+        color: c
+        });
+        }
+        }
+
+        function updateHero() {
+        const p = perfumes[currentIndex];
+        const words = p.name.split(' ');
+        const lastWord = words.pop();
+        document.getElementById('hero-title').innerHTML = words.join(' ') + ' <span>' + lastWord + '</span>';
+        document.getElementById('hero-desc').textContent = p.desc;
+        document.getElementById('note-top').textContent = p.top;
+        document.getElementById('note-heart').textContent = p.heart;
+        document.getElementById('note-base').textContent = p.base;
+        document.getElementById('hero-price').textContent = p.price.toLocaleString() + ' ج.م';
+        document.getElementById('hero-volume').textContent = p.volume;
+        document.getElementById('active-tag').textContent = 'العطر المعروض: ' + p.name;
+        renderMenu();
+        }
+
+        function renderMenu() {
+        const grid = document.getElementById('menu-grid');
+        grid.innerHTML = '';
+
+        const filtered = activeFilter === 'الكل'
+        ? perfumes
+        : perfumes.filter(p => p.category === activeFilter);
+
+        filtered.forEach((p) => {
+        const realIdx = perfumes.findIndex(item => item.id === p.id);
+        const card = document.createElement('div');
+        card.className = 'perfume-card' + (realIdx === currentIndex ? ' selected' : '');
+        card.innerHTML = `
+        <div>
+        <img
+        src="${p.imgBase}.${extensions[0]}"
+        data-ext-index="0"
+        alt="${p.name}"
+        class="card-img"
+        onerror="handleImgError(this, '${p.imgBase}')"
+        >
+        <div class="card-top-row">
+        <span class="category-pill">${p.category}</span>
+        <span class="color-dot" style="background:${p.color.main}"></span>
+        </div>
+        <div class="card-title">${p.name}</div>
+        <div class="card-price">${p.price.toLocaleString()} ج.م</div>
+        <div class="card-notes">${p.volume}<br>القلب: ${p.heart}</div>
+        </div>
+        <div class="card-actions">
+        <button class="btn-small btn-preview" onclick="selectPerfume(${realIdx})">معاينة 3D</button>
+        <button class="btn-small btn-add" onclick="addToCart(${p.id})">أضف للسلة</button>
+        </div>
+        `;
+        grid.appendChild(card);
+        });
+        }
+
+        document.getElementById('filter-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu();
+        });
+
+        window.selectPerfume = function(idx) {
+        currentIndex = idx;
+        updateHero();
+        spawnMist();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.addToCart = function(id) {
+        const item = perfumes.find(p => p.id === id);
+        const existing = cart.find(c => c.id === id);
+        if (existing) {
+        existing.qty += 1;
+        } else {
+        cart.push({ ...item, qty: 1 });
+        }
+        updateCartUI();
+        };
+
+        window.changeQty = function(id, delta) {
+        const target = cart.find(c => c.id === id);
+        if (!target) return;
+        target.qty += delta;
+        if (target.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+        }
+        updateCartUI();
+        };
+
+        function updateCartUI() {
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        document.getElementById('cart-count').textContent = count;
+        document.getElementById('cart-total').textContent = total.toLocaleString() + ' ج.م';
+
+        const list = document.getElementById('cart-items');
+        if (cart.length === 0) {
+        list.innerHTML = '<p style="color:#8c8c96;font-size:14px;">السلة فارغة حالياً. اختر عطراً من المنيو لإضافته.</p>';
+        return;
+        }
+
+        list.innerHTML = '';
+        cart.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+        <div>
+        <div style="font-weight:700;">${item.name}</div>
+        <div style="color:#f5d67b;font-size:13px;">${(item.price * item.qty).toLocaleString()} ج.م</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+        <button class="close-btn" onclick="changeQty(${item.id}, -1)">-</button>
+        <span>${item.qty}</span>
+        <button class="close-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+        `;
+        list.appendChild(row);
+        });
+        }
+
+        document.getElementById('hero-add-cart').addEventListener('click', () => {
+        addToCart(perfumes[currentIndex].id);
+        });
+
+        document.getElementById('cycle-perfume').addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % perfumes.length;
+        updateHero();
+        spawnMist();
+        });
+
+        document.getElementById('spray-btn').addEventListener('click', spawnMist);
+
+        document.getElementById('open-cart').addEventListener('click', () => {
+        document.getElementById('cart-modal').classList.add('open');
+        });
+
+        document.getElementById('close-cart').addEventListener('click', () => {
+        document.getElementById('cart-modal').classList.remove('open');
+        });
+
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (cart.length === 0) return;
+        alert('شكراً لاختيارك Perfum Abo Khaled! تم تسجيل طلبك بنجاح.');
+        cart = [];
+        updateCartUI();
+        document.getElementById('cart-modal').classList.remove('open');
+        });
+
+        const canvas = document.getElementById('perfumeCanvas');
+        const ctx = canvas.getContext('2d');
+        let yaw = 0.5;
+        let pitch = 0.22;
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function rotatePoint(x, y, z) {
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        let rx = x * cosY - z * sinY;
+        let rz = x * sinY + z * cosY;
+
+        const cosX = Math.cos(pitch);
+        const sinX = Math.sin(pitch);
+        let ry = y * cosX - rz * sinX;
+        rz = y * sinX + rz * cosX;
+
+        return { x: rx, y: ry, z: rz };
+        }
+
+        function project(p) {
+        const fov = 430;
+        const distance = 5.3;
+        const scale = fov / (distance - p.z);
+        return {
+        sx: canvas.width / 2 + p.x * scale,
+        sy: canvas.height / 2 - p.y * scale
+        };
+        }
+
+        function drawBox(cx, cy, cz, w, h, d, fillStyle, strokeStyle, alpha = 1) {
+        const hx = w / 2;
+        const hy = h / 2;
+        const hz = d / 2;
+
+        const corners = [
+        [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+        [-hx, -hy,  hz], [hx, -hy,  hz], [hx, hy,  hz], [-hx, hy,  hz]
+        ].map(([dx, dy, dz]) => {
+        const rot = rotatePoint(cx + dx, cy + dy, cz + dz);
+        return { ...project(rot), rot };
+        });
+
+        const faces = [
+        [4, 5, 6, 7],
+        [1, 0, 3, 2],
+        [5, 1, 2, 6],
+        [0, 4, 7, 3],
+        [3, 2, 6, 7],
+        [0, 1, 5, 4]
+        ].map(idx => {
+        const avgZ = idx.reduce((acc, i) => acc + corners[i].rot.z, 0) / 4;
+        return { idx, avgZ };
+        }).sort((a, b) => a.avgZ - b.avgZ);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        for (const face of faces) {
+        ctx.beginPath();
+        face.idx.forEach((ptIdx, i) => {
+        const pt = corners[ptIdx];
+        if (i === 0) ctx.moveTo(pt.sx, pt.sy);
+        else ctx.lineTo(pt.sx, pt.sy);
+        });
+        ctx.closePath();
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+        if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        }
+        }
+        ctx.restore();
+        }
+
+        function render(time) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const floatY = Math.sin(time * 0.002) * 0.08;
+        const pal = perfumes[currentIndex].color;
+
+        drawBox(0, -1.25 + floatY, 0, 1.85, 0.14, 1.15, '#261f12', '#d4af37', 0.95);
+        drawBox(0, -0.1 + floatY, 0, 1.36, 1.62, 0.64, pal.main, pal.dark, 0.94);
+        drawBox(0, -0.05 + floatY, 0, 1.56, 1.92, 0.84, 'rgba(255, 255, 255, 0.14)', 'rgba(245, 214, 123, 0.65)', 0.86);
+        drawBox(0, 1.08 + floatY, 0, 0.46, 0.28, 0.46, '#d4af37', '#8f6f14', 1);
+        drawBox(0, 1.48 + floatY, 0, 0.7, 0.52, 0.7, '#18181c', '#f5d67b', 1);
+
+        for (let i = mistParticles.length - 1; i >= 0; i--) {
+        const m = mistParticles[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.r += 0.22;
+        m.life -= 0.022;
+        if (m.life <= 0) {
+        mistParticles.splice(i, 1);
+        continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, m.life * 0.6);
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        }
+
+        if (!isDragging) {
+        yaw += 0.006;
+        }
+        requestAnimationFrame(render);
+        }
+
+        canvas.addEventListener('pointerdown', (e) => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+        window.addEventListener('pointerup', () => { isDragging = false; });
+        window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        yaw += (e.clientX - lastX) * 0.012;
+        pitch = Math.max(-0.75, Math.min(0.75, pitch + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+        });
+
+        window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') yaw -= 0.08;
+        if (e.key === 'ArrowRight') yaw += 0.08;
+        if (e.key === 'ArrowUp') pitch = Math.min(0.75, pitch + 0.06);
+        if (e.key === 'ArrowDown') pitch = Math.max(-0.75, pitch - 0.06);
+        });
+
+        updateHero();
+        updateCartUI();
+        requestAnimationFrame(render);
+    </script>
+</body>
+</html>
